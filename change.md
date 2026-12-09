@@ -97,27 +97,46 @@ Note: `assets/theme.js` (`ajaxProductAdded` handler) already copies every line i
 
 **Order confirmation email** (Settings > Notifications > Order confirmation > Edit code)
 
-Default Shopify template: find the line item loop (`{% for line in subtotal_line_items %}`), and right after the product title / variant title block add:
+Custom Toulon template. Paste the block below right after the `{% if high_demand %} ... {% endif %}` block, just before the `<tr>` that holds the grey divider + "YOUR ORDER" table. Same look as the PDP notice (grey box, black left border, "PRE-ORDER" heading). Table-based markup for Outlook/Gmail.
+
+A line counts as pre-order if it has the `Pre-order` property (added by the theme) OR the product has the `pre-order` tag (fallback for orders created without the property, e.g. draft orders).
 
 ```liquid
-{% assign preorder_note = line.properties['Pre-order'] %}
-{% if preorder_note != blank %}
-  <p style="margin:6px 0 0;padding:6px 10px;background:#f5f5f5;border-left:2px solid #000;color:#000;font-size:13px;line-height:1.4;">
-    <strong style="text-transform:uppercase;letter-spacing:0.06em;">Pre-order:</strong> {{ preorder_note }}
-  </p>
+{%- comment -%} PRE-ORDER NOTICE (theme: Theme settings > Pre-order) {%- endcomment -%}
+{% assign preorder_titles = '' %}
+{% for line in subtotal_line_items %}
+  {% assign line_is_preorder = false %}
+  {% if line.properties['Pre-order'] != blank %}{% assign line_is_preorder = true %}{% endif %}
+  {% for tag in line.product.tags %}
+    {% assign tag_down = tag | strip | downcase %}
+    {% if tag_down == 'pre-order' %}{% assign line_is_preorder = true %}{% endif %}
+  {% endfor %}
+  {% if line_is_preorder %}
+    {% if line.product.title %}{% assign pre_title = line.product.title %}{% else %}{% assign pre_title = line.title %}{% endif %}
+    {% assign preorder_titles = preorder_titles | append: pre_title | append: '||' %}
+  {% endif %}
+{% endfor %}
+{% assign preorder_list = preorder_titles | split: '||' | uniq %}
+{% if preorder_list.size > 0 %}
+<tr>
+  <td style="padding: 0px 0px 30px;">
+    <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="background: #f5f5f5; border-left: 3px solid #000000; padding: 14px 16px; color: #000000; font-size: 14px; line-height: 1.5; text-align: left;">
+          <p style="margin: 0px 0px 4px; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #000000;">Pre-order</p>
+          <p style="margin: 0px; color: #000000;">This item is available for pre-order. It will ship as soon as it is in stock.</p>
+          {% if subtotal_line_items.size > 1 %}
+          <p style="margin: 8px 0px 0px; color: #000000; font-size: 13px;"><strong>Pre-order items:</strong> {{ preorder_list | join: ', ' }}</p>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
 {% endif %}
+{%- comment -%} /PRE-ORDER NOTICE {%- endcomment -%}
 ```
 
-Optional order-level note (e.g. above the order summary):
+Email cannot read theme settings – if the PDP message is changed in Theme settings > Pre-order, change the text in this block too. If the tag or property name changes, update `'pre-order'` / `'Pre-order'` here as well.
 
-```liquid
-{% assign has_preorder = false %}
-{% for line in line_items %}{% if line.properties['Pre-order'] != blank %}{% assign has_preorder = true %}{% endif %}{% endfor %}
-{% if has_preorder %}
-  <p style="padding:12px 16px;background:#f5f5f5;border-left:3px solid #000;color:#000;">
-    Your order contains pre-order items. They will ship as soon as they are in stock.
-  </p>
-{% endif %}
-```
-
-If the "Property name" setting is changed from `Pre-order`, change `'Pre-order'` in the email code to match. Check the default template does not already print `line.properties` (newer templates do) – if it does, remove that or skip the first snippet to avoid showing it twice.
+The template already prints all `line.properties` under each item, so each pre-order line also shows "Pre-order: Ships as soon as it is in stock". The "additional_detail" table prints `order.attributes`, so it will also list `Pre-order@<product>` (from the theme.js properties-to-attributes code).
