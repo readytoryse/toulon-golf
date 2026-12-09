@@ -1,0 +1,22 @@
+{%- comment -%}
+  Outputs "true" when pre-order is enabled in Theme settings > Pre-order
+  and the product has the pre-order tag (case-insensitive). Outputs nothing otherwise.
+
+  Usage:
+    {%- capture is_preorder -%}{%- render 'preorder-check', product: product -%}{%- endcapture -%}
+    {%- if is_preorder == 'true' -%} ... {%- endif -%}
+{%- endcomment -%}
+{%- liquid
+  if settings.preorder_enable and product != blank
+    assign preorder_tag = settings.preorder_tag | strip | downcase
+    if preorder_tag != blank
+      for tag in product.tags
+        assign tag_down = tag | strip | downcase
+        if tag_down == preorder_tag
+          echo 'true'
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}

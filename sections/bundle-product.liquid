@@ -20,6 +20,12 @@
     assign show_preorder_label = true
   endif
 
+  # Tag-based pre-order (Theme settings > Pre-order)
+  capture is_preorder
+    render 'preorder-check', product: product
+  endcapture
+  assign is_preorder = is_preorder | strip
+
   if section.settings.enable_var_img_grouping
     assign variant_image_grouping_option_index = ''
     assign grouping_options = section.settings.var_img_grouping_option | downcase | replace: ', ', ',' | split: ','
@@ -397,7 +403,7 @@
                     {%- liquid
                       assign enable_dynamic_payment_button = false
                       if block.settings.enable_payment_button and product.selling_plan_groups == empty
-                        unless product.template_suffix contains 'preorder'
+                        unless product.template_suffix contains 'preorder' or is_preorder == 'true'
                           assign enable_dynamic_payment_button = true
                         endunless
                       endif
@@ -448,6 +454,10 @@
                         {% render 'backorder', product: product, variant: current_variant %}
                       {% endif %}
                     </div>
+
+                    {%- if is_preorder == 'true' -%}
+                      {% render 'preorder-message' %}
+                    {%- endif -%}
 
                     {%- unless block.settings.show_pickup_availability == false -%}
                       {% render 'store-availability', product: product, current_variant: current_variant %}

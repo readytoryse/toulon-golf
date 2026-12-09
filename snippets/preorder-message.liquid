@@ -1,0 +1,37 @@
+{%- comment -%}
+  Pre-order notice shown under the Add to cart button on the PDP, plus the hidden
+  line item property that carries the pre-order info to cart, checkout and the
+  order confirmation email. Must be rendered INSIDE the product {% form %}.
+  Render only when 'preorder-check' returned "true".
+
+  Settings: Theme settings > Pre-order
+{%- endcomment -%}
+{%- liquid
+  assign preorder_property_label = settings.preorder_property_label | strip | default: 'Pre-order'
+  assign preorder_property_value = settings.preorder_property_value | strip
+  if preorder_property_value == blank
+    assign preorder_property_value = settings.preorder_pdp_message | strip_html | strip
+  endif
+  if preorder_property_value == blank
+    assign preorder_property_value = 'Yes'
+  endif
+-%}
+{%- if settings.preorder_pdp_message != blank -%}
+  <div class="preorder-notice" role="note">
+    <span class="preorder-notice__icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </span>
+    <div class="preorder-notice__body">
+      {%- if settings.preorder_pdp_heading != blank -%}
+        <p class="preorder-notice__heading">{{ settings.preorder_pdp_heading | escape }}</p>
+      {%- endif -%}
+      <div class="preorder-notice__text">{{ settings.preorder_pdp_message }}</div>
+    </div>
+  </div>
+{%- endif -%}
+<input
+  type="hidden"
+  class="preorder-property"
+  name="properties[{{ preorder_property_label | escape }}]"
+  value="{{ preorder_property_value | escape }}"
+>

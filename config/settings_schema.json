@@ -1419,6 +1419,62 @@
     ]
   },
   {
+    "name": "Pre-order",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Products with the pre-order tag show a message under the Add to cart button. The item is added to the cart with a line item property, so it shows in the cart, at checkout and in the order confirmation email."
+      },
+      {
+        "type": "checkbox",
+        "id": "preorder_enable",
+        "label": "Enable tag-based pre-order",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "preorder_tag",
+        "label": "Product tag",
+        "default": "pre-order",
+        "info": "Not case-sensitive. Example: pre-order"
+      },
+      {
+        "type": "header",
+        "content": "Product page"
+      },
+      {
+        "type": "text",
+        "id": "preorder_pdp_heading",
+        "label": "Heading",
+        "default": "Pre-order"
+      },
+      {
+        "type": "richtext",
+        "id": "preorder_pdp_message",
+        "label": "Message under Add to cart",
+        "default": "<p>This item is available for pre-order. It will ship as soon as it is in stock.</p>"
+      },
+      {
+        "type": "header",
+        "content": "Cart, checkout and order email"
+      },
+      {
+        "type": "text",
+        "id": "preorder_property_label",
+        "label": "Property name",
+        "default": "Pre-order",
+        "info": "Shown as the label in cart and checkout. The order confirmation email looks for this exact name. Do not start it with an underscore, or it is hidden at checkout."
+      },
+      {
+        "type": "text",
+        "id": "preorder_property_value",
+        "label": "Property value",
+        "default": "Ships as soon as it is in stock",
+        "info": "Shown next to the property name. Leave blank to use the product page message."
+      }
+    ]
+  },
+  {
     "name": "Cart",
     "settings": [
       {

@@ -28,9 +28,10 @@
             {%- endif -%}
           </div>
 
+          {%- assign preorder_property_label = settings.preorder_property_label | strip | default: 'Pre-order' -%}
           {%- for p in item.properties -%}
             {% unless p.last == blank %}
-              <div class="line-item-property">
+              <div class="line-item-property{% if p.first == preorder_property_label %} line-item-property--preorder{% endif %}">
                 <span class="line-item-property__label">{{ p.first | escape_once }}:</span>
                 <span class="line-item-property__value">
                   {%- if p.last contains '/uploads/' -%}
