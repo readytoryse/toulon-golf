@@ -1,0 +1,215 @@
+<style>
+  #shopify-section-{{ section.id }} .pro_tabs{
+    {% if section.settings.section_padding_desktop != blank %}
+      padding: {{ section.settings.section_padding_desktop }};
+    {% endif %}
+    {% if section.settings.section_margin_desktop != blank %}
+      margin: {{ section.settings.section_margin_desktop }};
+    {% endif %}
+  }
+  @media(max-width: 768px){
+    #shopify-section-{{ section.id }} .pro_tabs{
+      {% if section.settings.section_padding_mobile != blank %}
+        padding: {{ section.settings.section_padding_mobile }};
+      {% endif %}
+      {% if section.settings.section_margin_mobile != blank %}
+        margin: {{ section.settings.section_margin_mobile }};
+      {% endif %}
+
+
+    }
+  }
+</style>
+
+<div class="pro_tabs tabs_no_working" data-section-type="collapsible-tabs" data-components="accordion" data-cc-animate>
+  <div class="wrps containers">
+    <div class="collapsible-tabs">
+      {% if section.settings.title != blank %}
+        <h3 class="collapsible-tabs__heading collapsible-tabs__content" id="faq-{{ section.settings.title | handle }}">
+          {{ section.settings.title | escape }}
+        </h3>
+      {% endif %}
+
+      {% capture accordion_content %}
+        {%- for block in section.blocks -%}
+          {% if block.type == 'overview' %}
+          <div class="collapsible-tabs__block" {{ block.shopify_attributes }}>
+              <div class="collapsible-tabs__tab">
+                {% assign data = product.metafields.custom.product_overview | metafield_tag %}
+                {% render 'accordion-item',
+                    title: block.settings.title,
+                    escape_title: true,
+                    content: data,
+                    add_content_class: 'rte',
+                    item_open: false
+                %}
+              </div>
+          </div>
+          {% elsif  block.type == 'specificarion' %}
+            <div class="collapsible-tabs__block" {{ block.shopify_attributes }}>
+              <div class="collapsible-tabs__tab">
+                {% assign data = product.metafields.custom.product_specification | metafield_tag %}
+                {% render 'accordion-item',
+                    title: block.settings.title,
+                    escape_title: true,
+                    content: data,
+                    add_content_class: 'rte',
+                    item_open: false
+                %}
+              </div>
+          </div>
+          {% endif %}
+        {%- endfor -%}
+      {% endcapture %}
+      {% render 'accordion', allow_multi_open: false, content: accordion_content %}
+    </div>
+
+    {% assign show_image = true %}
+    {% if product.handle contains 'alcatraz-h1-blackout' or product.handle contains 'alcatraz-blackout-double-bend' or product.handle contains '2025-carbon-proto-hollywood' or product.handle contains '2025-carbon-proto-las-vegas' %}
+      {% assign show_image = false %}
+    {% endif %} 
+  {% if section.settings.video_shopify != blank %}
+    <div id="section-id-{{ section.id }}" class="tabside-image" data-section-type="video">
+      <div class=" video-container video-container--image video-container--modal-mobile image-overlay image-overlay--bg-{{ section.settings.overlay_style }}"
+        data-cc-animate
+        data-cc-animate-delay="0.2s"
+        {% if section.settings.video_shopify != blank %}
+          data-video-sources="{%- for source in section.settings.video_shopify.sources -%}
+            {{ source.format }} {{ source.mime_type }} {{ source.url }}
+            {%- unless forloop.last -%}|{%- endunless -%}
+          {%- endfor -%}"
+          data-video-type="mp4"
+        
+        {% endif %}
+        data-video-autoplay="false"
+        data-video-loop="false">
+        <a class="video-container__stop" href="#" aria-label="{{ 'general.accessibility_labels.video_stop' | t | escape }}">{% render 'svg-x' %}</a>
+        <div class="video-container__video"></div>
+  
+        {%- assign cover_image = section.settings.video_shopify.preview_image-%}
+        <div class="video-container__cover">
+          {%- if cover_image -%}
+            <div class="rimage-outer-wrapper rimage-background lazyload fade-in"
+                data-bgset="{% render 'bgset', image: cover_image %}"
+                data-sizes="auto"
+                data-parent-fit="cover"
+                style="background-position: {{ cover_image.presentation.focal_point }}">
+              <noscript>
+                <div class="rimage-wrapper" style="padding-top:{{ 1 | divided_by: cover_image.aspect_ratio | times: 100 }}%">
+                  <img src="{{ cover_image | img_url: '1024x1024' }}" alt="{{ cover_image.alt | escape }}" class="rimage__image">
+                </div>
+              </noscript>
+            </div>
+          {%- else -%}
+            <div class="placeholder-image placeholder--banner dark">
+              {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+            </div>
+          {%- endif -%}
+        </div>
+  
+        <div class="overlay-text overlay-text--for-banner overlay--v-{{ section.settings.text_alignment | split: ' ' | first }} overlay--h-{{ section.settings.text_alignment | split: ' ' | last }} image-overlay__over" data-cc-animate data-cc-animate-delay="0.2s">
+          <div class="overlay-text__inner">
+            <div class="overlay-text__text">
+              
+              
+              {%- if section.settings.text != blank -%}
+                <div class="overlay-text__rte rte {% if section.settings.enlarge_text %}large-text{% endif %} lightly-spaced-row">{{ section.settings.text }}</div>
+              {%- endif -%}
+              <a href="#" class="video-container__play" aria-label="{{ 'general.accessibility_labels.video_play' | t | escape }}">{% render 'svg-play' %}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    {% elsif section.settings.tab_image != blank and show_image %}
+      <div class="tabside-image">
+        <!--
+          <img src="{{ section.settings.tab_image | img_url:"1500x"}}" width="{{ section.settings.tab_image.width }}" height="{{ section.settings.tab_image.height }}" class="tab-image lazyload" loading="lazy"/>
+        -->
+        {% render 'responsive-image', image: section.settings.tab_image, min_aspect_ratio: 0.6 %}
+      </div>
+    
+  {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product custom tabs",
+  "class": "section-collapsible-tabs product-details-tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Product Details tabs"
+    },
+    {
+      "id": "video_shopify",
+      "type": "video",
+      "label": "Video upload"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_image",
+      "label": "Tab Image",
+      "info": "If pdp video metafield has no video then this image will show"
+    },
+      {
+        "type": "header",
+        "content": "Spacing"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_desktop",
+        "label": "Section Padding Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_mobile",
+        "label": "Section Padding Mobile"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_desktop",
+        "label": "Section Margin Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_mobile",
+        "label": "Section Margin Mobile"
+      }
+  ],
+  "blocks": [
+    {
+      "type": "specificarion",
+      "name": "Specification",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        }
+      ]
+    },
+    {
+      "type": "overview",
+      "name": "Overview",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product custom Details tabs"
+    }
+  ]
+}
+{% endschema %}

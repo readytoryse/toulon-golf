@@ -1,0 +1,23 @@
+<a
+  class="country-popup cc-modal hidden"
+  href="#popup-content"
+  target="_blank"
+  data-cc-modal-contentelement="#popup-content"
+  data-cc-modal-customclass="country-popup-wrapper"
+>
+  Country popup 
+</a>
+<div id="popup-content" class="hidden">
+  <div class="rte cf">
+    <div class="country-popup-wrapper">
+      {% if settings.cr_text != blank %}
+      {{ settings.cr_text }}
+      {% endif %}
+      {% if settings.cr_btn_text != blank %}<a href="https://toulongolfeurope.com/" class="btn">{{ settings.cr_btn_text }}</a>
+      {% endif %}
+      {% if settings.cr_btn_text2 != blank %}
+      <a class="close_country" href="javascript:;">{{ settings.cr_btn_text2 }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

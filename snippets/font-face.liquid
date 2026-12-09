@@ -1,0 +1,157 @@
+<style>
+  {% comment %}
+  @font-face {
+    font-family: GothamLight;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamLight.woff?v=1699339711) format("woff");
+  }
+  @font-face {
+    font-family: GothamBook;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamBook.woff?v=1699339712) format("woff");
+  }
+  @font-face {
+    font-family: GothamRegular;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamRegular.woff?v=1699341869) format("woff");
+  }
+  @font-face {
+    font-family: GothamMedium;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamMedium.woff?v=1699339712) format("woff");
+  }
+  @font-face {
+    font-family: GothamBold;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamBold.woff?v=1699339712) format("woff");
+  }
+  @font-face {
+    font-family: GothamBlack;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamBlack.woff?v=1699339711) format("woff");
+  }
+  {% endcomment %}
+@font-face {
+    font-family: "helvetica-w01-bold";
+    src: url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.eot");
+    src: url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/f7d1b2995a6dff7abcda304d226aa67d.svg#Helvetica W01 Bold")format("svg");
+}
+@font-face {
+    font-family: 'DS-Digital';
+    src: url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/DS-Digital.woff2?v=1765865352') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/DS-Digital.woff?v=1765865351') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+ 
+@font-face {
+  font-family: 'GothamLight';
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Light.eot?v=1699420389");
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Light.eot?v=1699420389") format("embedded-opentype"), 
+  url("{{ 'Gotham-Light.svg' | asset_url }}") format("svg"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Light.ttf?v=1699420388") format("truetype"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Light.woff?v=1699420389") format("woff"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Light.woff2?v=1699420389") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+  @font-face {
+    font-family: GothamMedium;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham_Medium.otf?v=1699430022) format("woff");
+  }
+@font-face {
+  font-family: 'GothamBook';
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Book.eot?v=1699420938");
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Book.eot?v=1699420938") format("embedded-opentype"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Book.woff2?v=1699420938") format("woff2"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Book.woff?v=1699420938") format("woff"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Book.ttf?v=1699420938") format("truetype"), 
+  url("{{ 'Gotham-Book.svg' | asset_url }}") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+{% comment %}
+@font-face {
+  font-family: 'GothamBlack';
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Black.eot?v=1699421034");
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Black.eot?v=1699421034") format("embedded-opentype"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Black.woff2?v=1699421039") format("woff2"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Black.woff?v=1699421033") format("woff"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Black.ttf?v=1699421033") format("truetype"), 
+  url("{{ 'Gotham-Black.svg' | asset_url }}") format("svg");
+  font-weight: 300;
+  font-style: normal;
+}
+{% endcomment %}
+  @font-face {
+    font-family: GothamBlack;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/GothamBlack.woff?v=1699339711) format("woff");
+  }
+@font-face {
+  font-family: 'GothamBold';
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Bold.eot?v=1699421099");
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Bold.eot?v=1699421099") format("embedded-opentype"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Bold.woff2?v=1699421097") format("woff2"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Bold.woff?v=1699421098") format("woff"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Gotham-Bold.ttf?v=1699421098") format("truetype"), 
+  url("{{ 'Gotham-Bold.svg' | asset_url }}") format("svg");
+  font-weight: bold;
+  font-style: normal;
+}
+
+  @font-face {
+    font-family: BodoniSvtyBook;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/Bodoni_72_Smallcaps_Book.ttf?v=1712637841) format("ttf");
+  }
+  /* @font-face {
+    font-family: HelveticaNeueRegular;
+    font-display: swap;
+    src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.otf?v=1712638900) format("otf");
+  } */
+/* @font-face {
+  font-family: 'HelveticaNeueRegular';
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.eot?v=1712660686");
+  src: url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.eot?v=1712660686") format("embedded-opentype"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.woff2?v=1712660687") format("woff2"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.woff?v=1712660687") format("woff"), 
+  url("https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueLTStd_HvCn.ttf?v=1712660687") format("truetype");
+  font-style: normal;
+} */
+/* @font-face {
+  font-family: HelveticaNeueRegular;
+  font-display: swap;
+  src: url(https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueHeavy.otf?v=1712661068) format("otf");
+} */
+@font-face {
+    font-family: 'HelveticaNeueRegular';
+    src: url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueRegular.eot?v=1712663699');
+    src: url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueRegular.eot?v=1712663699') format('embedded-opentype'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueRegular.woff2?v=1712663698') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueRegular.woff?v=1712663698') format('woff'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeueRegular.ttf?v=1712663698') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeueBold';
+    src: url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeue-Bold.eot');
+    src: url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeue-Bold.eot?v=1770962101?#iefix') format('embedded-opentype'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeue-Bold.woff2?v=1770962099') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeue-Bold.woff?v=1770962100') format('woff'),
+        url('https://cdn.shopify.com/s/files/1/0840/6732/0125/files/HelveticaNeue-Bold.ttf?v=1770962101') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+</style>

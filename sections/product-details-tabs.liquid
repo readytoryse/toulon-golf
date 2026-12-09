@@ -1,0 +1,175 @@
+<style>
+  #shopify-section-{{ section.id }} .pro_tabs{
+    {% if section.settings.section_padding_desktop != blank %}
+      padding: {{ section.settings.section_padding_desktop }};
+    {% endif %}
+    {% if section.settings.section_margin_desktop != blank %}
+      margin: {{ section.settings.section_margin_desktop }};
+    {% endif %}
+  }
+  @media(max-width: 768px){
+    #shopify-section-{{ section.id }} .pro_tabs{
+      {% if section.settings.section_padding_mobile != blank %}
+        padding: {{ section.settings.section_padding_mobile }};
+      {% endif %}
+      {% if section.settings.section_margin_mobile != blank %}
+        margin: {{ section.settings.section_margin_mobile }};
+      {% endif %}
+
+
+    }
+  }
+</style>
+
+<div class="pro_tabs" data-section-type="collapsible-tabs" data-components="accordion" data-cc-animate>
+  <div class="wrps containers">
+    <div class="collapsible-tabs">
+      {% if section.settings.title != blank %}
+        <h3 class="collapsible-tabs__heading collapsible-tabs__content" id="faq-{{ section.settings.title | handle }}">
+          {{ section.settings.title | escape }}
+        </h3>
+      {% endif %}
+
+      {% capture accordion_content %}
+        {%- for block in section.blocks -%}
+          <div class="collapsible-tabs__block" {{ block.shopify_attributes }}>
+            {% if block.type == 'content' %}
+              <div class="collapsible-tabs__text collapsible-tabs__content rte">{{ block.settings.content }}</div>
+
+            {% elsif block.type == 'button' %}
+              <div class="collapsible-tabs__button collapsible-tabs__content">
+                <a class="btn btn--primary btn--link" href="{{ block.settings.link }}"><span class="btn__text">{{ block.settings.title | escape }}</span></a>
+              </div>
+
+            {% elsif block.type == 'question' %}
+              <div class="collapsible-tabs__tab">
+                {% render 'accordion-item',
+                    title: block.settings.title,
+                    escape_title: true,
+                    content: block.settings.answer,
+                    add_content_class: 'rte',
+                    item_open: false
+                %}
+              </div>
+            {% endif %}
+          </div>
+        {%- endfor -%}
+      {% endcapture %}
+      {% render 'accordion', allow_multi_open: false, content: accordion_content %}
+    </div>
+    {% if section.settings.tab_image != blank %}
+      <div class="tabside-image">
+        <!--
+          <img src="{{ section.settings.tab_image | img_url:"1500x"}}" width="{{ section.settings.tab_image.width }}" height="{{ section.settings.tab_image.height }}" class="tab-image lazyload" loading="lazy"/>
+        -->
+        {% render 'responsive-image', image: section.settings.tab_image, min_aspect_ratio: 0.6 %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Details tabs",
+  "class": "section-collapsible-tabs product-details-tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Product Details tabs"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_image",
+      "label": "Tab Image"
+    },
+      {
+        "type": "header",
+        "content": "Spacing"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_desktop",
+        "label": "Section Padding Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_mobile",
+        "label": "Section Padding Mobile"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_desktop",
+        "label": "Section Margin Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_mobile",
+        "label": "Section Margin Mobile"
+      }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer</p>"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Details tabs",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

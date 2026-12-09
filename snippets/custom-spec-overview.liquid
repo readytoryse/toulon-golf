@@ -1,0 +1,34 @@
+<div class="hide pro_tabs tabs_no_working {{ class }}" data-section-type="collapsible-tabs" data-components="accordion" data-cc-animate>
+  <div class="wrps containers">
+    <div class="collapsible-tabs">
+        {% if product.metafields.custom.product_specification != blank %}
+        <div class="collapsible-tabs__block" {{ block.shopify_attributes }}>
+            <div class="collapsible-tabs__tab">
+              {% assign data = product.metafields.custom.product_specification | metafield_tag %}
+              {% render 'accordion-item',
+                  title: 'Specification',
+                  escape_title: true,
+                  content: data,
+                  add_content_class: 'rte',
+                  item_open: false
+              %}
+            </div>
+        </div>
+        {% endif %}  
+        {% if product.metafields.custom.product_overview != blank %}
+         <div class="collapsible-tabs__block" {{ block.shopify_attributes }}>
+            <div class="collapsible-tabs__tab">
+              {% assign data = product.metafields.custom.product_overview | metafield_tag %}
+              {% render 'accordion-item',
+                  title: 'overview',
+                  escape_title: true,
+                  content: data,
+                  add_content_class: 'rte',
+                  item_open: false
+              %}
+            </div>
+        </div>
+        {% endif %}  
+    </div>
+  </div>
+</div>

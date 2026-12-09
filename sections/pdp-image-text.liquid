@@ -1,0 +1,172 @@
+<style>
+  #shopify-section-{{ section.id }}{
+    
+    {% if section.settings.section_padding_desktop != blank %}
+     padding: {{ section.settings.section_padding_desktop }};
+    {% endif %}
+    {% if section.settings.section_margin_desktop %}
+     margin: {{ section.settings.section_margin_desktop }};
+    {% endif %}
+    {% if section.settings.section_bg_color %}
+     background: {{ section.settings.section_bg_color }};
+    {% endif %}
+    
+  }
+  @media(max-width: 768px){
+    #shopify-section-{{ section.id }}{
+      {% if section.settings.section_padding_mobile != blank %}
+        padding: {{ section.settings.section_padding_mobile}};
+      {% endif %}
+      {% if section.settings.section_margin_mobile != blank  %}
+        margin: {{ section.settings.section_margin_mobile}};
+      {% endif %}
+    }
+  }
+
+  #shopify-section-{{ section.id }} .pdp_content{
+      {% if section.settings.desc_txt_color != blank  %}
+        color: {{ section.settings.desc_txt_color}};
+      {% endif %}
+  }
+</style>
+<div class="pdp_sec_main">
+  <div class="pdp_sec_inner page-width">
+    <div class="pdp_sec_wrap">
+      <div class="pdp_list">
+          <div class="pdp_item">
+            <div class="pdp_item_wrap">
+              {% if section.settings.image != blank or section.settings.img_text != blank %}
+                <div class="pdp_i_img">
+                
+                  <div class="image-container">
+                   <img src="{{ section.settings.image | img_url : "master" }}" class="pdp_img">
+
+                  {% if section.settings.enable_image_right_border %}
+                    <div class="image_line"></div>
+                  {% endif %}
+                
+                  </div>
+                  
+                  <div class="image_content">
+                
+                    {% if section.settings.image_subheading != blank %}
+                      <div class="img_subheading">{{ section.settings.image_subheading }}</div>
+                    {% endif %}
+                
+                    {% if section.settings.image_heading != blank %}
+                      <h2 class="img_heading">{{ section.settings.image_heading }}</h2>
+                    {% endif %}
+                
+                  </div>
+                </div>
+              {% endif %}
+              <div class="pdp_content">
+                <div class="pdp_content_wrap">
+                  {% if section.settings.description != blank %}
+                    <div class="pdp_desc">
+                      {{ section.settings.description }}
+                    </div>
+                  {% endif %}
+                </div>
+                {% if section.settings.enable_arrow  %}
+                  <div class="description_arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right ltr-icon">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Product image-with-text",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "image_subheading",
+        "label": "Image Subheading"
+      },
+      {
+        "type": "text",
+        "id": "image_heading",
+        "label": "Image Heading"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_image_right_border",
+        "label": "Enable Image line",
+        "default": false
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_arrow",
+        "label": "Enable Arrow",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Color"
+      },
+      {
+        "type": "color",
+        "id": "section_bg_color",
+        "label": "Section Background Color"
+      },
+      {
+        "type": "color",
+        "id": "desc_txt_color",
+        "label": "Description Text Color"
+      },
+      {
+        "type": "header",
+        "content": "Section Padding"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_desktop",
+        "label": "Section Padding Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_mobile",
+        "label": "Section Padding Mobile"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_desktop",
+        "label": "Section Margin Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_mobile",
+        "label": "Section Margin Mobile"
+      }
+    ],
+    "presets":[
+      {
+        "name":"Product image with text"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

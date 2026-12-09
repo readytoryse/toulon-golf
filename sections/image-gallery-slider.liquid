@@ -1,0 +1,77 @@
+<div class="main_section_wrapp">
+  <div class="container">
+    <div class="flexible-layout">
+      <div class="column column--half left_content">
+        <div class="block_wrapper">
+          {% for block in section.blocks %}
+            <div class="content content-{{ forloop.index0 }}{% unless forloop.first %} hide{% endunless %}" id="content-{{ forloop.index0 }}" data-index="{{ forloop.index0 }}">
+                {% if block.settings.heading != blank %}
+                  <div class="heading">
+                    <h2>{{ block.settings.heading }}</h2>
+                  </div>
+                {% endif %}
+                {% if block.settings.description != blank %}
+                <div class="description">{{ block.settings.description }}</div>
+                {% endif %}  
+              <span class="custom_next">NEXT > </span>
+            </div>
+          {% endfor %}
+          
+        </div>
+      </div>
+      <div class="column column--half right_content">
+          <div id="gallery__slider">
+            <div class="gallery__slider-main">
+              {% for block in section.blocks %}
+                <div class="slide">
+                  <img src="{{ block.settings.image | img_url : 'master' }}">
+                </div>
+              {% endfor %}
+            </div>
+             <div class="gallery__slider-thmb">
+              {% for block in section.blocks %}
+                <div class="slide">
+                  <img src="{{ block.settings.image | img_url : '145x' }}">
+                </div>
+              {% endfor %}
+             </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Image Gallery Slider",
+    "class":"image-gallery-slider",
+    "settings": [],
+    "blocks":[
+      {
+        "name":"Slide",
+        "type": "slide",
+        "settings": [
+          {
+            "type":"text",
+            "id": "heading",
+            "label": "Heading"
+          },
+          {
+            "type":"richtext",
+            "id":"description",
+            "label": "description"
+          },
+          {
+            "type":"image_picker",
+            "id":"image",
+            "label": "Image"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name":"Image Gallery Slider"
+      }
+    ]
+  }
+{% endschema %}

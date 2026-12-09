@@ -1,0 +1,166 @@
+{% if section.settings.bg_color %}
+  <style>
+    #shopify-section-{{section.id}}{
+      background-color:{{section.settings.bg_color}};
+      padding: {{ section.settings.section_padding_desktop }};
+      margin: {{ section.settings.section_margin_desktop }};
+    }
+    #shopify-section-{{section.id}} .section-heading-h2,
+    #shopify-section-{{section.id}} .description,
+    #shopify-section-{{section.id}} .video-popup,
+    #shopify-section-{{section.id}} .popup-title,
+    #shopify-section-{{section.id}} .video-popup h5{
+      color:{{section.settings.text_color}};
+    }
+    @media(max-width: 768px){
+      #shopify-section-{{ section.id }}{
+        padding: {{ section.settings.section_padding_mobile }};
+        margin: {{ section.settings.section_margin_mobile }};
+      }
+    }
+  </style>
+{% endif %}  
+<div class="video-grid">
+  <div class="container container--not-mobile container--no-max">
+
+    {% if section.settings.section-heading != blank or section.settings.section_desc != blank %}
+      <div class="main-heading">
+        
+          {% if section.settings.section-heading != blank %}
+          <h2 class="section-heading-h2 text-{{ section.settings.heading_alignment }}">
+            {{ section.settings.section-heading }}
+          </h2>
+          {% endif %}
+  
+        {% if section.settings.section_desc != blank %}
+          <div class="description text-{{ section.settings.heading_alignment }}">
+            {{ section.settings.section_desc }}
+          </div>
+        {% endif %}
+      
+      </div>
+    {% endif %}
+  
+    <div class="video-grid-wrap">
+      {% for block in section.blocks %}
+      <div class="video-box">
+        <a data-fancybox href="{{ block.settings.video }}" class="video-popup">
+          <div class="video-img">
+            {% if block.settings.poster_img != blank %}
+              {% assign poster_img = block.settings.poster_img | img_url :"master" %}
+              {% else %}
+              {% assign poster_img = "https://toulongolf.com/cdn/shop/files/Toulon-Homepage-about-01_460x.jpg?v=1708106476" %}
+            {% endif %}
+            <img src="{{ poster_img }}">
+            <div class="video-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather feather-play-circle"><title>Play</title><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+            </div>
+          </div>
+        </a>
+        <div class="popup-title text-{{ section.settings.heading_alignment }}">
+          <h5>{{ block.settings.title }}</h5>
+        </div>
+      </div>
+      {% endfor %}  
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Video Grid",
+    "class": "video_grid black-bg-white-text", 
+    "settings": [
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color"
+      },      
+      {
+        "type": "richtext",
+        "id": "section-heading",
+        "label": "Section heading",
+        "info": "for making any word in red Please make it bold."
+      },
+      {
+        "type":"richtext",
+        "id": "section_desc",
+        "label":"Description"
+      },
+      {
+        "type": "select",
+        "label": "Content Alignment",
+        "id": "heading_alignment",
+        "default":"center",
+        "options": [
+          {
+            "label": "Left",
+            "value": "left"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "right"
+          },
+        ]
+      },
+      {
+        "type": "text",
+        "id": "section_padding_desktop",
+        "label": "Section Padding Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_mobile",
+        "label": "Section Padding Mobile"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_desktop",
+        "label": "Section Margin Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_mobile",
+        "label": "Section Margin Mobile"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "video",
+        "name":"video",
+        "settings": [
+          {
+            "type": "text",
+            "id": "video",
+            "label": "Video link"
+          },
+          {
+            "type": "image_picker",
+            "id": "poster_img",
+            "label": "Poster Image"
+          },
+          {
+            "type": "richtext",
+            "id": "title",
+            "label": "Video Title"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Video Grid"
+      }
+    ]
+  }
+{% endschema %}

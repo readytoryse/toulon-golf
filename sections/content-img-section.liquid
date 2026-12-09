@@ -1,0 +1,261 @@
+<style>
+  #shopify-section-{{ section.id }}{
+    padding: {{ section.settings.section_padding_desktop }};
+    margin: {{ section.settings.section_margin_desktop }};
+  }
+  {% if section.settings.image != blank %}
+   #shopify-section-{{ section.id }} .about_hero{
+     background:url({{section.settings.image | img_url:"master"}});
+    background-repeat: no-repeat;
+    background-size: cover;
+   }
+    #shopify-section-{{ section.id }} .about_hero_wrap{
+     background: #c3cfc2bd;
+    }
+  {% endif %}
+  @media(max-width: 768px){
+    #shopify-section-{{ section.id }}{
+      padding: {{ section.settings.section_padding_mobile}};
+      margin: {{ section.settings.section_margin_mobile}};
+    }
+  }
+  {% for block in section.blocks %}
+    .block--{{ block.id }} .txt_heading{
+      font-size:{{block.settings.left_heading_size}}px;
+      letter-spacing:{{block.settings.leftheading_letter}}px;
+    }
+    .block--{{ block.id }} .right-heading{
+      font-size:{{block.settings.right_heading_size}}px;
+    }
+    .block--{{ block.id }} .overlay-desc{
+      font-size:{{ block.settings.content_font_size }}px;
+    }
+
+    @media(max-width: 768px){
+      .block--{{ block.id }} .txt_heading{
+        font-size:{{block.settings.left_heading_size_mobile}}px;
+      }
+      .block--{{ block.id }} .right-heading{
+        font-size:{{block.settings.right_heading_size_mobile}}px;
+      }
+      .block--{{ block.id }} .overlay-desc{
+        font-size:{{ block.settings.content_font_size_mobile }}px;
+      }
+    }
+  {% endfor %}
+</style>
+<div class="about_hero">
+  <div class="about_hero_wrap">
+    <div class="about_hero_inner">
+      <div class="gallery__row">
+        {% for block in section.blocks %}
+          <div class="gallery__item block--{{ block.id }}">
+            <div class="gallery__item_wrap">
+              <div class="overlay-text__text">
+                {% if block.settings.left_heading != blank %}
+                  <div class="heading-wrapper">
+                    {% unless block.settings.split_header %}
+                      <h2 class="right-heading">
+                        {{ block.settings.right_heading }}
+                      </h2>
+                      <h2 class="overlay-text__title txt_heading">
+                        {{ block.settings.left_heading }}
+                      </h2>
+                    {% else %}
+                      <h2 class="overlay-text__title txt_heading">
+                        {% assign split_header = block.settings.left_heading | split: ' ' %}
+                        {% for sub_heading in split_header %}
+                          <span>{{ sub_heading }}</span>
+                        {% endfor %}
+                      </h2>
+                    {% endunless %}
+                  </div>
+                {% endif %}
+                <div class="content-wrapper">
+                  {% if block.settings.left_content %}
+                    <div class="overlay-desc left-content">{{ block.settings.left_content }}</div>
+                  {% endif %}
+                  {% if block.settings.right_content %}
+                    <div class="overlay-desc right-content">{{ block.settings.right_content }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+        {% if section.settings.btn_text != blank %}
+          <div class="overlay-text__button-row">
+            <a
+              class="overlay-text__button button altcolour btn btn_green"
+              href="{{ section.settings.btn_url }}"
+              tabindex="0"
+            >
+              {{- section.settings.btn_text -}}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Content Image Section",
+  "class":"content-img-section",
+  "settings": [
+    {
+      "type":"image_picker",
+      "id":"image",
+      "label":"Image"
+    },
+    {
+      "type":"text",
+      "id":"btn_text",
+      "label":"Button text"
+    },
+    {
+      "type":"url",
+      "id":"btn_url",
+      "label":"Button link"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "text",
+      "id": "section_padding_desktop",
+      "label": "Section Padding Desktop"
+    },
+    {
+      "type": "text",
+      "id": "section_padding_mobile",
+      "label": "Section Padding Mobile"
+    },
+    {
+      "type": "text",
+      "id": "section_margin_desktop",
+      "label": "Section Margin Desktop"
+    },
+    {
+      "type": "text",
+      "id": "section_margin_mobile",
+      "label": "Section Margin Mobile"
+    }
+  ],
+  "blocks":[
+    {
+      "type":"content",
+      "name":"Content",
+      "settings":[
+        {
+          "type":"text",
+          "id":"left_heading",
+          "label":"Left Heading"
+        },
+        {
+          "type":"checkbox",
+          "id":"split_header",
+          "label":"Split Header ?",
+          "default":false,
+          "info":"If you enable this settinf then header will split by ( )space"
+        },
+        {
+          "type": "range",
+          "id": "leftheading_letter",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "unit": "px",
+          "label": "left heading letter spacing",
+          "default": 1
+        },
+        {
+          "type":"richtext",
+          "id":"left_content",
+          "label":"Left content"
+        },
+        {
+          "type":"text",
+          "id":"right_heading",
+          "label":"Right Heading"
+        },
+        {
+          "type":"richtext",
+          "id":"right_content",
+          "label":"Right content"
+        },
+        {
+          "type":"header",
+          "content":"Font sizing"
+        },
+        {
+          "type": "range",
+          "id": "left_heading_size",
+          "min": 10,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "label": "Desktop left heading text size",
+          "default": 84
+        },
+        {
+          "type": "range",
+          "id": "left_heading_size_mobile",
+          "min": 10,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "label": "Mobile left heading text size",
+          "default": 46
+        },
+        {
+          "type": "range",
+          "id": "right_heading_size",
+          "min": 10,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "label": "Desktop right heading text size",
+          "default": 84
+        },
+        {
+          "type": "range",
+          "id": "right_heading_size_mobile",
+          "min": 10,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "label": "Mobile right heading text size",
+          "default": 46
+        },
+        {
+          "type": "range",
+          "id": "content_font_size",
+          "min": 10,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Content text size",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "content_font_size_mobile",
+          "min": 10,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Mobile content text size",
+          "default": 20
+        }
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Content Image Section"
+    }
+  ]
+}
+{% endschema %}

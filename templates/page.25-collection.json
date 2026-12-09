@@ -1,0 +1,625 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "full_width": false
+      }
+    },
+    "slideshow_CAAhhc": {
+      "type": "slideshow",
+      "blocks": {
+        "image_Kzm4fx": {
+          "type": "image",
+          "settings": {
+            "logo_top": false,
+            "image": "shopify://shop_images/Toulon-Dallas-Main-04.jpg",
+            "mobile_image": "shopify://shop_images/Toulon-Dallas-Main--Mobile-01.jpg",
+            "slide_link": "",
+            "subheading": "",
+            "title": "SOLD OUT!",
+            "heading_max_width": 840,
+            "title_size": 36,
+            "title_size_mobile": 50,
+            "subtitle_size": 24,
+            "subtitle_size_mobile": 26,
+            "subheading_letter": 1.5,
+            "heading_color": "",
+            "use_h1": false,
+            "no_any_header": false,
+            "text": "",
+            "enlarge_text": false,
+            "button_label_1": "",
+            "button_url_1": "",
+            "button_label_2": "",
+            "button_url_2": "",
+            "text_alignment": "bottom left",
+            "enable_xy": false,
+            "subheading_position_x": "",
+            "subheading_position_y": "",
+            "heading_position_x": "0",
+            "heading_position_y": "0",
+            "btn_position_x": "50",
+            "btn_position_y": "10"
+          }
+        }
+      },
+      "block_order": [
+        "image_Kzm4fx"
+      ],
+      "disabled": true,
+      "settings": {
+        "height": "fixed",
+        "height_desktop": 800,
+        "height_mobile": 400,
+        "full_width": true,
+        "mobile_overlay_under": false,
+        "overlay_style": "full image-overlay--bg-shadow",
+        "slide_transition": "fade",
+        "slide_navigation": "arrows",
+        "autoplay": false,
+        "autoplay_speed": 7
+      }
+    },
+    "rich_text_9hCbth": {
+      "type": "rich-text",
+      "blocks": {
+        "image_7eYWTE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25-Collection-Intro-black_802bab1e-ef64-4003-aad1-430bd24fb8fa.jpg",
+            "image_width": 700,
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_7eYWTE"
+      ],
+      "settings": {
+        "height": "medium",
+        "text_alignment": "center",
+        "full_width": true,
+        "use_alt_bg": false
+      }
+    },
+    "video_xUhRTH": {
+      "type": "video",
+      "settings": {
+        "video_shopify": "shopify://files/videos/Sean - Full Collection - MBR_1.mp4",
+        "video_external": "",
+        "image": "shopify://shop_images/Screenshot_2025-02-21_at_11.00.33_PM.png",
+        "subheading": "",
+        "video_title": "25 COLLECTION",
+        "heading_max_width": 800,
+        "title_size": 56,
+        "title_size_mobile": 38,
+        "use_h1": false,
+        "text": "<p>OVERVIEW</p>",
+        "enlarge_text": true,
+        "text_alignment": "center center",
+        "full_width": true,
+        "overlay_style": "no_background"
+      }
+    },
+    "custom_row_gabTwW": {
+      "type": "custom-row",
+      "blocks": {
+        "image_8AUt8w": {
+          "type": "image",
+          "settings": {
+            "width": "half",
+            "image": "shopify://shop_images/25_New_York_City_Detail.jpg",
+            "height": "adapt",
+            "height_desktop": 600,
+            "height_mobile": 500,
+            "subheading": "",
+            "title": "",
+            "text": "",
+            "enlarge_text": false,
+            "button_label": "",
+            "image_link": "",
+            "text_alignment": "center center",
+            "mobile_overlay_under": false,
+            "overlay_style": "shadow"
+          }
+        },
+        "text_DyAxNR": {
+          "type": "text",
+          "settings": {
+            "width": "half",
+            "subheading": "",
+            "title": "The Beauty of Soft",
+            "text": "<p>Every one of our existing models has undergone a substantial redesign for 25 Collection and five new models join the lineup.</p><p>Some of the changes to existing models are more noticeable while others are more subtle. Every design change was made with the intent to make the putters more beautiful, touchable, pleasing and memorable.  </p><p>Every radius has been reimagined, every edge has been rethought and every top line refined. Our attempt was to make a beautiful design even more striking and perform at a higher level.  </p><p>The 25 Collection features our new Anthracite finish. Deep in luster, the finish was chosen for its playability as well as its ability to bring subtle attention to the nuances of the softened designs. The mallets with their larger surface areas feature a light satin texture to eliminate glare, while the all-new Austin and Hollywood blades show off more of our exquisite slow milled process.</p><p>The final touches include a new Heritage Blue and White color scheme, with a touch of Italian Racing Red on the grips, headcovers and many of the new hosel designs.</p><p><strong>The 25 Collection offers stunning looks from every angle.</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "text_alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "image_8AUt8w",
+        "text_DyAxNR"
+      ],
+      "custom_css": [],
+      "settings": {
+        "alignment": "middle"
+      }
+    },
+    "video_grid_pp67hR": {
+      "type": "video-grid",
+      "blocks": {
+        "video_ggRDEX": {
+          "type": "video",
+          "settings": {
+            "video": "https://cdn.shopify.com/videos/c/o/v/df008bd240a141168a716484ab2a9a95.mp4",
+            "poster_img": "shopify://shop_images/blades-video-intro.jpg",
+            "title": "<p>BLADE OVERVIEW</p>"
+          }
+        },
+        "video_PQ9c9A": {
+          "type": "video",
+          "settings": {
+            "video": "https://cdn.shopify.com/videos/c/o/v/f1e96f032156402a9f2b0e5a732847f9.mp4",
+            "poster_img": "shopify://shop_images/full-video-intro.jpg",
+            "title": "<p>LARGE MALLET OVERVIEW</p>"
+          }
+        },
+        "video_bpjwMT": {
+          "type": "video",
+          "settings": {
+            "video": "https://cdn.shopify.com/videos/c/o/v/dd429f300f83482ab8f3bda9ed85b493.mp4",
+            "poster_img": "shopify://shop_images/mids-video-intro_aeb3095c-2dcf-4ab1-85fc-0a7b11d86ca2.jpg",
+            "title": "<p>MID MALLET OVERVIEW</p>"
+          }
+        }
+      },
+      "block_order": [
+        "video_ggRDEX",
+        "video_PQ9c9A",
+        "video_bpjwMT"
+      ],
+      "settings": {
+        "bg_color": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_YBAxBF": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_YRQkHC": {
+          "type": "heading",
+          "settings": {
+            "title": "25 Collection designs",
+            "use_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_YRQkHC"
+      ],
+      "settings": {
+        "height": "medium",
+        "text_alignment": "center",
+        "full_width": true,
+        "use_alt_bg": false
+      }
+    },
+    "gallery_43WNeg": {
+      "type": "gallery",
+      "blocks": {
+        "image_Akfj9r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Alcatraz_H1_address.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "ALCATRAZ",
+            "link": "shopify://collections/alcatraz-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_rAHjxW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Las_Vegas_H1_short_address.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "LAS VEGAS",
+            "link": "shopify://collections/las-vegas-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_aCQL6g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Austin_address_1e417411-3fcb-4537-aa18-7cfceb2c3bf3.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "AUSTIN",
+            "link": "shopify://collections/austin-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_PxAUxJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Alcatraz_Mini_H.45_address.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "ALCATRAZ MINI",
+            "link": "shopify://collections/alcatraz-mini-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_AUkttP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Atlanta_H1_address.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "ATLANTA",
+            "link": "shopify://collections/atlanta-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_cpykQC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Carlsbad_H1_address_ec67eefc-774d-4b26-b30f-87cfcd16577b.jpg",
+            "enlarge_image": true,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "CARLSBAD",
+            "link": "shopify://collections/carlsbad-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_hyqWgj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Charleston_H1_address.jpg",
+            "enlarge_image": false,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "CHARLESTON",
+            "link": "shopify://collections/charleston-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_b66ALb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Hollywood_address.jpg",
+            "enlarge_image": false,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "HOLLYWOOD",
+            "link": "https://toulongolf.com/products/hollywood-h1-1",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_TTGmRR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_Miami_H1_address.jpg",
+            "enlarge_image": false,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "MIAMI",
+            "link": "shopify://collections/miami-25-series",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        },
+        "image_7gmWfQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/25_New_York_City_address.jpg",
+            "enlarge_image": false,
+            "subheading": "",
+            "title": "",
+            "text_color": "",
+            "button_label": "NEW YORK",
+            "link": "https://toulongolf.com/products/new-york-city-h15",
+            "button_style": "link",
+            "text_alignment": "bottom center"
+          }
+        }
+      },
+      "block_order": [
+        "image_Akfj9r",
+        "image_rAHjxW",
+        "image_aCQL6g",
+        "image_PxAUxJ",
+        "image_AUkttP",
+        "image_cpykQC",
+        "image_hyqWgj",
+        "image_b66ALb",
+        "image_TTGmRR",
+        "image_7gmWfQ"
+      ],
+      "settings": {
+        "grid": 2,
+        "height": "adapt",
+        "desktop_image_height": 400,
+        "mobile_image_height": 400,
+        "title_size": 30,
+        "title_size_mobile": 22,
+        "enable_margin": true,
+        "enable_row_spacing": false,
+        "full_width": true,
+        "use_alt_bg": false,
+        "enable_carousel": true,
+        "overlay_style": "no_background",
+        "text_overlay_transparent": 100,
+        "subheading_size_desktop": 20,
+        "subheading_size_mobile": 20,
+        "section_padding_desktop": "",
+        "section_padding_mobile": "",
+        "section_margin_desktop": "",
+        "section_margin_mobile": ""
+      }
+    },
+    "image_with_text_overlay_refMqT": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/brushed-metal.jpg",
+        "mobile_image": "shopify://shop_images/brushed-metal-mobile.jpg",
+        "height": "fixed",
+        "height_desktop": 520,
+        "height_mobile": 600,
+        "image_link": "",
+        "subheading": "",
+        "title": "",
+        "heading_max_width": 800,
+        "title_size": 84,
+        "title_size_mobile": 46,
+        "use_h1": false,
+        "text": "<p><strong>THE FINISH - \"\"</strong></p><p>INSERT TEXT IF APPLICABLE</p>",
+        "enlarge_text": true,
+        "button_label_1": "",
+        "button_url_1": "",
+        "button_label_2": "",
+        "button_url_2": "",
+        "text_alignment": "center center",
+        "full_width": true,
+        "mobile_overlay_under": false,
+        "overlay_style": "shadow"
+      }
+    },
+    "image_with_text_overlay_cktNyN": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/background-02.jpg",
+        "height": "adapt",
+        "height_desktop": 600,
+        "height_mobile": 460,
+        "image_link": "",
+        "subheading": "",
+        "title": "The Joy of Feel",
+        "heading_max_width": 800,
+        "title_size": 84,
+        "title_size_mobile": 46,
+        "use_h1": false,
+        "text": "<p>There’s nothing quite like the satisfaction of a perfectly struck putt, especially from an expertly crafted milled putter.  No vibration, just the feel of the golf ball melting into the putter face.  </p><p>A lot of things go into creating this sensation – the choice of materials, the thicknesses of certain parts of the design, the shape itself, the design of the hosel, the mill pattern and pattern depth on the face. When all of these things that go into creating feel fall into place you will recognize the end result immediately, and as importantly, you will also notice when something is off.</p>",
+        "enlarge_text": true,
+        "button_label_1": "",
+        "button_url_1": "",
+        "button_label_2": "",
+        "button_url_2": "",
+        "text_alignment": "center center",
+        "full_width": true,
+        "mobile_overlay_under": true,
+        "overlay_style": "full image-overlay--bg-shadow"
+      }
+    },
+    "custom_row_pD8mCj": {
+      "type": "custom-row",
+      "blocks": {
+        "image_XELtLJ": {
+          "type": "image",
+          "settings": {
+            "width": "half",
+            "image": "shopify://shop_images/Milling.jpg",
+            "height": "adapt",
+            "height_desktop": 480,
+            "height_mobile": 360,
+            "subheading": "",
+            "title": "",
+            "text": "",
+            "enlarge_text": false,
+            "button_label": "",
+            "image_link": "",
+            "text_alignment": "center center",
+            "mobile_overlay_under": false,
+            "overlay_style": "shadow"
+          }
+        },
+        "text_PwEAbN": {
+          "type": "text",
+          "settings": {
+            "width": "half",
+            "subheading": "",
+            "title": "Materials & Milling",
+            "text": "<p>The goal for 25 Collection was to create a slightly softer feel. We still need to create feedback, but we wanted to further reward a well struck putt. To accomplish our mission we studied every aspect of putter design that contributes to vibration. In the end, we changed everything – some things just a little, other things quite substantially.</p><p>Our material for 25 Collection is 304 SS. This material is a bit softer and machines and finishes beautifully. Most importantly, it helps us improve feel.</p><p>Our face thicknesses have been modified to varying degrees depending on the model all in an effort to create a slightly softer feel.  </p><p>Most notably, we introduce a new face milling called Deep Tuna Face Mill. Our double fly cut is slightly deeper than it was in our 24 Collection, but the face also features our small tuna over-mill. The face mill is aesthetically pleasing, but beyond that, it meaningfully contributes to the feel we sought.</p><p>The face milling alone requires extensive machine time but after you hit your first putt, we think you will agree it was worth the time.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "text_alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "image_XELtLJ",
+        "text_PwEAbN"
+      ],
+      "settings": {
+        "alignment": "middle"
+      }
+    },
+    "image_with_text_overlay_i6yHFz": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/Valhallacourse-main.jpg",
+        "height": "fixed",
+        "height_desktop": 640,
+        "height_mobile": 880,
+        "image_link": "",
+        "subheading": "",
+        "title": "",
+        "heading_max_width": 800,
+        "title_size": 84,
+        "title_size_mobile": 46,
+        "use_h1": false,
+        "text": "<p>Insert text if applicaple</p>",
+        "enlarge_text": true,
+        "button_label_1": "",
+        "button_url_1": "",
+        "button_label_2": "",
+        "button_url_2": "",
+        "text_alignment": "center center",
+        "full_width": true,
+        "mobile_overlay_under": false,
+        "overlay_style": "shadow"
+      }
+    },
+    "custom_row_4A63gt": {
+      "type": "custom-row",
+      "blocks": {
+        "text_CDrdA4": {
+          "type": "text",
+          "settings": {
+            "width": "third",
+            "subheading": "",
+            "title": "The Significance of Sound",
+            "text": "<p>It’s been said sound and feel are one and the same and while we agree there is a connection, we believe the performance of sound is often overlooked in modern club design.</p><p>We believe sound is one of the most important aspects in club design and especially in putters. Creating a putter that sounds pleasing is absolutely important, but we also believe sound is linked to a golfer’s ability to control distance. Further, the sound and feel of a putter should correlate with the actual impact ratio the putter produces. </p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "text_alignment": "left"
+          }
+        },
+        "image_T3VKxM": {
+          "type": "image",
+          "settings": {
+            "width": "half",
+            "image": "shopify://shop_images/Detail-03.jpg",
+            "height": "adapt",
+            "height_desktop": 600,
+            "height_mobile": 500,
+            "subheading": "",
+            "title": "",
+            "text": "",
+            "enlarge_text": false,
+            "button_label": "",
+            "image_link": "",
+            "text_alignment": "center center",
+            "mobile_overlay_under": false,
+            "overlay_style": "shadow"
+          }
+        }
+      },
+      "block_order": [
+        "text_CDrdA4",
+        "image_T3VKxM"
+      ],
+      "settings": {
+        "alignment": "middle"
+      }
+    },
+    "image_with_text_overlay_zBFpkx": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/background-01.jpg",
+        "mobile_image": "shopify://shop_images/Detail-02-m.jpg",
+        "height": "adapt",
+        "height_desktop": 820,
+        "height_mobile": 1000,
+        "image_link": "",
+        "subheading": "",
+        "title": "Creating world class performance",
+        "heading_max_width": 840,
+        "title_size": 40,
+        "title_size_mobile": 26,
+        "use_h1": false,
+        "text": "<p>We strive to create harmony of feel, sound and speed control in every individual design we create. When done properly your ability to control distance on your putts increases.</p><p>Many of the factors that go into producing feel are the same things that go into producing sound. Our goal remained to slightly soften the experience.</p><p>Our new face mill pattern was designed to address this. The pattern was designed much like the tread pattern on a car’s tire is designed. The tire pattern is designed to channel water and debris away from the tire’s surface, creating a contact patch. Our face mill does the same thing in theory, though instead of channeling water it channels vibration and its frequency.</p><p>To make a putter sound softer, we must control the amount of sound that gets picked up by the golfer’s lead ear: Left ear for the right-handed golfer and the opposite for a left-handed golfer. The less sound the golfer detects, the quieter the sound and the softer the perceived feel.</p><p>The final piece of the performance puzzle is to find harmony between the feel, sound and resulting ball speed. To create a great putter, these must be synchronized. Again, many factors influence this including the mill pattern of the face. Our new pattern is designed to work together with the rest of the design to create an overall performance package that is controlled, consistent and rewarding.</p><p><strong>The 2025 Collection series – a celebration of soft.</strong></p>",
+        "enlarge_text": false,
+        "button_label_1": "",
+        "button_url_1": "",
+        "button_label_2": "",
+        "button_url_2": "",
+        "text_alignment": "center center",
+        "full_width": true,
+        "mobile_overlay_under": true,
+        "overlay_style": "shadow"
+      }
+    },
+    "featured_collection_FhLAif": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "2025 COLLECTION",
+        "collection": "25-collection",
+        "show_vendor": false,
+        "enable_carousel": true,
+        "grid": 4,
+        "rows": 1,
+        "use_alt_bg": true,
+        "show_view_all": true,
+        "full_width": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_CAAhhc",
+    "rich_text_9hCbth",
+    "video_xUhRTH",
+    "custom_row_gabTwW",
+    "video_grid_pp67hR",
+    "rich_text_YBAxBF",
+    "gallery_43WNeg",
+    "image_with_text_overlay_refMqT",
+    "image_with_text_overlay_cktNyN",
+    "custom_row_pD8mCj",
+    "image_with_text_overlay_i6yHFz",
+    "custom_row_4A63gt",
+    "image_with_text_overlay_zBFpkx",
+    "featured_collection_FhLAif"
+  ]
+}

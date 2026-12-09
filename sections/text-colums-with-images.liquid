@@ -1,0 +1,283 @@
+{% style %}
+  #shopify-section-{{ section.id }} .section-heading-h2{
+    font-size: {{section.settings.heading_size}}px;
+  }
+  #shopify-section-{{ section.id }} .section-block-griditem-title h3{
+    text-transform:{{section.settings.textStyle}};
+    color:{{section.settings.section_text_color}};
+    font-size:{{section.settings.title_desktop_size}}px;
+  }
+
+   #shopify-section-{{ section.id }} .section-heading-h2,
+   #shopify-section-{{ section.id }} .description,
+    #shopify-section-{{ section.id }} .section-block-griditem-description .block-description *{
+    color:{{section.settings.section_text_color}};
+  }
+   #shopify-section-{{ section.id }} .section-block-griditem-description .block-description{
+    font-size:{{section.settings.description_desktop_size}}px;
+  }
+
+  #shopify-section-{{ section.id }}{
+    background: {{ section.settings.section_bg_color }};
+    padding: {{ section.settings.section_padding_desktop }};
+    margin: {{ section.settings.section_margin_desktop }};
+  }
+  @media(max-width: 768px){
+    #shopify-section-{{ section.id }}{
+      padding: {{ section.settings.section_padding_mobile }};
+      margin: {{ section.settings.section_margin_mobile }};
+    }
+    #shopify-section-{{ section.id }} .section-heading-h2{
+      font-size: {{section.settings.heading_mobile_size}}px;
+    }
+    #shopify-section-{{ section.id }} .section-block-griditem-title h3{
+      font-size:{{section.settings.title_mobile_size}}px;
+    }
+    .section-block-griditem-description .block-description{
+      font-size:{{section.settings.description_mobile_size}}px;
+    }
+  }
+{% endstyle %}
+
+<div class="text-column-container container container--not-mobile container--no-max">
+  {% if section.settings.section-heading != blank %}
+    <div class="main-heading">
+      <h2 class="section-heading-h2 text-{{ section.settings.heading_alignment }}">
+        {{ section.settings.section-heading }}
+      </h2>
+      <div class="description text-{{ section.settings.heading_alignment }}">
+        {{ section.settings.section_desc }}
+      </div>
+    </div>
+  {% endif %}
+
+    <div class="section-blocks-grid fixed-layout flexible-layout">
+    {% for block in section.blocks %}
+      {% if block.type ==  "section-collection-list"%}
+       <div class="section-block-griditem column column--third">
+          {% if block.settings.isEnabledVideo and block.settings.list-video != blank%}
+              <div class="section-block-griditem-video">
+                 <video autoplay="true" loop="" muted="">
+                  <source src="{{ block.settings.list-video.sources[1].url}}">
+                </video>
+              </div>
+          {% elsif block.settings.list-img != blank %}
+            <div class="section-block-griditem-image">{{ block.settings.list-img | image_url: width: 200, height: 200 | image_tag}}</div>
+          {% endif %}
+
+         {% if  block.settings.title != blank or block.settings.list-description != blank %}
+           <div class="block-content">
+            {% if block.settings.title != blank %}
+              <div class="section-block-griditem-title">
+                  <h3>{{ block.settings.title }}</h3>
+              </div>
+            {% endif %}
+            {% if block.settings.list-description != blank %}
+                <div class="section-block-griditem-description">
+                  <div class="block-description">{{ block.settings.list-description }}</div>
+                </div>
+            {% endif %}  
+          </div>
+         {% endif %}
+       </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Text columns with images",
+    "class": "text-column-main-section",
+    "settings": [
+       {
+        "type": "richtext",
+        "id": "section-heading",
+        "label": "Section heading",
+        "info": "for making any word in red Please make it bold."
+      },
+      {
+        "type":"richtext",
+        "id": "section_desc",
+        "label":"Description"
+      },
+      {
+        "type": "select",
+        "label": "Content Alignment",
+        "id": "heading_alignment",
+        "default":"center",
+        "options": [
+          {
+            "label": "Left",
+            "value": "left"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "right"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Grid settings"
+      },
+       {
+        "type": "select",
+        "default":"uppercase",
+        "label": "Title Transform",
+        "id": "textStyle",
+        "options": [
+          {
+            "label": "UPPERCASE",
+            "value": "uppercase"
+          },
+          {
+            "label": "LOWERCASE",
+            "value": "lowercase"
+          },
+          {
+            "label": "CAPITALIZE",
+            "value": "capitalize"
+          }
+        ]
+      },
+       {
+         "type": "color",
+         "id": "section_bg_color",
+         "label": "Section BG Color"
+      },
+       {
+         "type": "color",
+         "id": "section_text_color",
+         "label": "Section Text Color"
+      },
+      {
+        "type": "range",
+        "id": "heading_size",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Font Size For Desktop",
+        "default":20
+      },
+      {
+        "type": "range",
+        "id": "heading_mobile_size",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Font Size For Mobile",
+        "default":30
+      },
+      {
+          "type": "range",
+          "id": "title_desktop_size",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font Size For Desktop",
+          "default":20
+        },
+        {
+          "type": "range",
+          "id": "title_mobile_size",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font Size For Mobile",
+          "default":20
+        },
+        {
+            "type": "range",
+            "id": "description_desktop_size",
+            "min": 0,
+            "max": 80,
+            "step": 1,
+            "unit": "px",
+            "label": "Description Font Size For Desktop",
+            "default":20
+        },
+        {
+          "type": "range",
+          "id": "description_mobile_size",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px",
+          "label": "Description Font Size For Mobile",
+          "default":20
+        },
+      {
+        "type": "text",
+        "id": "section_padding_desktop",
+        "label": "Section Padding Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_padding_mobile",
+        "label": "Section Padding Mobile"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_desktop",
+        "label": "Section Margin Desktop"
+      },
+      {
+        "type": "text",
+        "id": "section_margin_mobile",
+        "label": "Section Margin Mobile"
+      }
+          
+    ],
+    "blocks": [
+      {
+        "type": "section-collection-list",
+        "name": "Video",
+        "limit": 3,
+        "settings":[
+          {          
+            "type": "checkbox",
+            "label": "enabled video?",
+            "id": "isEnabledVideo",
+          },
+          {
+            "type": "image_picker",
+            "label": "Select Image",
+            "id": "list-img",
+             "visible_if": "{{ block.settings.isEnabledVideo == false}}"
+          },
+          {
+            "type": "video",
+            "label": "Select video",
+            "id": "list-video",
+            "visible_if": "{{ block.settings.isEnabledVideo }}"
+          },
+           {
+            "type": "richtext",
+            "label": "Title",
+            "id": "title",
+            "info":"Wrap any word in square brackets [ ] Please make it bold."
+          },
+          {
+            "type": "richtext",
+            "label": "Description",
+            "id": "list-description",
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Text columns with images"
+      }
+    ]
+  }
+{% endschema %}

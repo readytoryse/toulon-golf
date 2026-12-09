@@ -1,0 +1,282 @@
+{% comment %}
+  Parameters:
+  - id {string} [required] - A unique id.
+  - option_values {Array} [required] - Option values.
+  - option_names {Array} [optional] - Option names. If not supplied, values will be used.
+  - selected_value {string} [optional] - The value of the selected option
+  - label {string} [optional] - Label text. If not supplied, a label must be rendered separately with
+      an id that matches the 'id' parameter.
+  - label_inside {boolean} [optional] - Whether the label should be inside the select box. Default is false.
+  - hide_label [optional] - Whether to visually hide the label. Default is false.
+  - swatches {boolean} [optional] - Whether the select element is a colour selector with swatches enabled. Default is false.
+  - include_native {boolean} [optional] - Whether a native select element should be included (hidden). Default is false.
+  - native_name {string} [optional] - A unique name for the native select element (if included).
+  - native_form_id {string} [optional] - Associated form for the native select element.
+  - blank_option {string} [optional] - Include a blank option before other options, using the string provided as the name.
+
+  Example usage:
+  render 'custom-select',
+    id: 'colour-selector',
+    option_values: ['Blue', 'Green', 'Red'],
+    selected_value: 'Red',
+    label: 'Colour',
+    swatches: true
+{% endcomment %}
+{%- liquid
+  assign label_id = id | append: '-label'
+
+  if option_names == blank
+    assign option_names = option_values
+  endif
+
+  if blank_option != blank and selected_value == ''
+    assign selected_id = id | append: '-opt-blank'
+    assign selected_name = blank_option
+  elsif selected_value
+    for value in option_values
+      if value == selected_value
+        assign selected_id = id | append: '-opt' | append: forloop.index0
+        assign selected_name = option_names[forloop.index0]
+      endif
+    endfor
+  endif
+-%}
+
+<div class="opposing-items">
+  <label id="{{ label_id }}" class="label{% if hide_label %} visually-hidden{% endif %} no-js-hidden">
+    {{- label -}}
+    <span class="required">*</span></label
+  >
+  {% if label contains 'Weight' %}
+    <div class="weight-info-note">
+      <span class="weight-info"
+        ><img src="https://cdn.shopify.com/s/files/1/0840/6732/0125/files/info-light.png?v=1706785770"
+      ></span>
+      <span class="widget_note">
+        {{ section.settings.weight_tooltip_content }}
+      </span>
+    </div>
+  {% endif %}
+  <span class="alert hide">Select {{ label }}</span>
+  <span class="selected-value"></span>
+</div>
+
+<div class="cc-select{% if label_inside %} cc-select--label-inside{% endif %} no-js-hidden" id="{{ id }}">
+  <button
+    class="cc-select__btn"
+    type="button"
+    aria-haspopup="listbox"
+    aria-labelledby="{{ label_id }}"
+    {% if swatches and selected_value != blank %}
+      data-swatch="{{ selected_value | replace: '"', '' | downcase }}"
+    {% endif %}
+  >
+    <span>
+      {{- selected_name }}
+      {% unless product.selected_variant %}{{ label }}{% endunless -%}
+      {% assign opt_value = selected_name | handle %}
+      {% if label contains 'Shaft' %}
+        {% assign shaft_variant = all_products.shatft.variants %}
+        {% for sr_variant in shaft_variant %}
+          {% assign vr_title = sr_variant.title | handle %}
+          {% if opt_value == vr_title %}
+            – ( + {{ sr_variant.price | money }})
+          {% endif %}
+        {% endfor %}
+      {%- endif -%}
+      {% assign details = settings.option_details | replace: '<p> </p>', '' | split: '#' %}
+      {% for detail in details %}
+        {% assign match = detail | split: ':' | first | handle | remove: 'p-' %}
+        {% if match == opt_value %}
+          {{ detail | split: ':' | last }}
+        {% endif %}
+      {% endfor %}
+    </span>
+    {% if label == 'Grip' %}
+      {% assign grip_product = all_products.grip.variants %}
+      {% for gr_variant in grip_product %}
+        {% assign gr_title = gr_variant.title | handle %}
+        {% if opt_value == gr_title and gr_variant.featured_image != blank -%}
+          <img src="{{ gr_variant.featured_image | img_url :"master" }}">
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if template == 'product.formula-bundle' and label contains 'Formula Grip (Size)' %}
+      {% assign grip_product = all_products.formula-midsize-grip.variants %}
+      {% for gr_variant in grip_product %}
+        {% assign gr_title = gr_variant.title | handle %}
+        {% if opt_value == gr_title and gr_variant.featured_image != blank -%}
+          <img src="{{ gr_variant.featured_image | img_url :"master" }}">
+        {% endif %}
+       {% endfor %} 
+    {% endif %}  
+
+    <svg
+      class="cc-select__icon"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+  <ul
+    class="cc-select__listbox"
+    role="listbox"
+    tabindex="-1"
+    aria-hidden="true"
+    {% if selected_value %}
+      aria-activedescendant="{{ selected_id }}"
+    {% endif %}
+  >
+    {%- if blank_option != blank -%}
+      <li
+        class="cc-select__option bundle_option js-option"
+        id="{{ id }}-opt-blank"
+        role="option"
+        data-value=""
+        {% unless product.selected_variant %}
+          aria-selected="true"
+        {% endunless %}
+        data-option-value=""
+      >
+        <span>
+          {{- blank_option }}
+          {{ label -}}
+        </span>
+      </li>
+    {%- endif -%}
+
+    {%- for value in option_values -%}
+      {% assign images = all_values | split: '#' %}
+      <li
+        class="cc-select__option bundle_option js-option"
+        id="{{ id }}-opt-{{ forloop.index0 }}"
+        {% if option_names[forloop.index0] contains 'Mitsubishi' %}
+          data-extra-detail="true"
+        {% endif %}
+        role="option"
+        data-value='{{ value }}'
+        data-option-value="{{ value }}"
+        {% if swatches %}
+          data-swatch="{{ value | replace: '"', '' | downcase }}"
+        {% endif %}
+        {% if value == selected_value %}
+          aria-selected="true"
+        {% endif %}
+        {% assign opt_value = option_names[forloop.index0] | handle %}
+        {% if label == 'Grip' %}
+          {% assign grip_product = all_products.grip.variants %}
+          {% for gr_variant in grip_product %}
+            {% assign gr_title = gr_variant.title | handle %}
+            {% if opt_value == gr_title %}
+              data-image="{{ gr_variant.featured_image | img_url :"170x" }}"
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% if template == 'product.formula-bundle' and label contains 'Formula Grip (Size)' %}
+        {% assign grip_product = all_products.formula-midsize-grip.variants %}
+        {% for gr_variant in grip_product %}
+          {% assign gr_title = gr_variant.title | handle %}
+          {% if opt_value == gr_title and gr_variant.featured_image != blank -%}
+             data-image="{{ gr_variant.featured_image | img_url :"170x" }}"
+          {% endif %}
+         {% endfor %} 
+      {% endif %}
+      >
+        {% assign opt_value = option_names[forloop.index0] | handle %}
+        {% if label == 'Grip' %}
+          {% assign grip_product = all_products.grip.variants %}
+          {% for gr_variant in grip_product %}
+            {% assign gr_title = gr_variant.title | handle %}
+            {% if opt_value == gr_title and gr_variant.featured_image != blank %}
+              <img src="{{ gr_variant.featured_image | img_url :"170x" }}">
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% if template == 'product.formula-bundle' and label contains 'Formula Grip (Size)' %}
+        {% assign grip_product = all_products.formula-midsize-grip.variants %}
+        {% for gr_variant in grip_product %}
+          {% assign gr_title = gr_variant.title | handle %}
+          {% if opt_value == gr_title and gr_variant.featured_image != blank -%}
+            <img src="{{ gr_variant.featured_image | img_url :"master" }}">
+          {% endif %}
+         {% endfor %} 
+      {% endif %}
+        <span>
+          {{- option_names[forloop.index0] | escape_once -}}
+          {% assign details = settings.option_details | replace: '<p> </p>', '' | split: '#' %}
+          {% for detail in details %}
+            {% assign match = detail | split: ':' | first | handle | remove: 'p-' %}
+            {% if match == opt_value %}
+              {{ detail | split: ':' | last }}
+            {% endif %}
+          {% endfor %}
+          {% if label contains 'Grip' %}
+            {% assign grip_vars = all_products['toulon-grips'].variants %}
+            {% for sr_variant in grip_vars %}
+              {% assign vr_title = sr_variant.title | handle %}
+              {% if opt_value == vr_title %}
+                – ( +{{ sr_variant.price | minus: 1500 | money | remove: '.00' }})
+              {% endif %}
+            {% endfor %}
+          {%- endif -%}
+          {% if label contains 'Shaft' %}
+            {% assign shaft_variant = all_products.shatft.variants %}
+            {% for sr_variant in shaft_variant %}
+              {% assign vr_title = sr_variant.title | handle %}
+              {% assign show_price = true %}
+              {% if product.handle contains 'alcatraz-h1-blackout' and vr_title contains 'stepless-steel-black' %}
+                {% assign show_price = false %}
+              {% endif %}
+              {% if opt_value == vr_title and show_price %}
+                – ( +{{ sr_variant.price | money | remove: '.00' }})
+              {% endif %}
+            {% endfor %}
+          {%- endif -%}
+        </span>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {% if label contains 'Shaft' %}
+    <div class="extra-details {% unless  selected_name contains 'Mitsubishi Diamana P105 Graphite' %}hide{% endunless %}">
+      {{ settings.custom_option_detail }}
+    </div>
+  {% endif %}
+</div>
+{%- if include_native -%}
+  {%- if label -%}
+    <label for="{{ id }}-native" class="label{% if hide_label %} visually-hidden{% endif %} js-hidden">
+      {{- label | escape_once -}}
+    </label>
+  {%- endif -%}
+  <select
+    class="js-hidden"
+    id="{{ id }}-native"
+    {% if native_name %}
+      name="{{ native_name }}"
+    {% endif -%}
+    {% if native_form_id %}
+      form="{{ native_form_id }}"
+    {% endif %}
+  >
+    {%- if blank_option != blank and label != 'Weight' -%}
+      <option value="">{{ blank_option | escape_once }}</option>
+    {%- endif -%}
+    {%- for value in option_values -%}
+      <option
+        value="{{ value | escape }}"
+        {% if value == selected_value %}
+          selected
+        {% endif %}
+      >
+        {{- option_names[forloop.index0] | escape_once -}}
+      </option>
+    {%- endfor -%}
+  </select>
+{%- endif -%}
